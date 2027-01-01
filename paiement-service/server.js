@@ -1,3 +1,4 @@
+
 const express = require('express');
 
 const app = express();
@@ -28,9 +29,8 @@ let paiements = [
     }
 ];
 
-
-// Afficher les paiements
-app.get('/paiements', authMiddleware, (req, res) => {
+// Afficher mes paiements
+app.get('/paiements/mes-paiements', authMiddleware, (req, res) => {
 
     if (req.user.role === 'admin') {
         return res.json(paiements);
@@ -43,8 +43,30 @@ app.get('/paiements', authMiddleware, (req, res) => {
     res.json(mesPaiements);
 });
 
-// Modifier le statut d'un paiement
-app.patch('/paiements/:id', authMiddleware, roleMiddleware('admin'), (req, res) => {
+// Ajouter un paiement (Admin)
+app.post('/paiements', authMiddleware, roleMiddleware('admin'), (req, res) => {
+
+    const { joueurId, montant } = req.body;
+
+    const nouveauPaiement = {
+        id: paiements.length > 0
+            ? Math.max(...paiements.map(p => p.id)) + 1
+            : 1,
+        joueurId,
+        montant,
+        statut: 'En attente'
+    };
+
+    paiements.push(nouveauPaiement);
+
+    res.status(201).json({
+        message: 'Paiement ajouté avec succès',
+        paiement: nouveauPaiement
+    });
+});
+
+// Marquer un paiement comme payé (Admin)
+app.put('/paiements/:id/payer', authMiddleware, roleMiddleware('admin'), (req, res) => {
 
     const id = parseInt(req.params.id);
 

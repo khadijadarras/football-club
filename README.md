@@ -1,27 +1,51 @@
 # Football Club API
 
-Projet de gestion d'un club de football développé avec Node.js et Express.
+Projet de gestion d'un club de football avec 3 microservices Express.js.
 
-## Services
-
-- **Auth Service :** Inscription, connexion et authentification avec JWT.
-- **Equipe Service :** Gestion des joueurs (CRUD).
-- **Paiement Service :** Consultation et gestion des paiements.
-
-## Technologies utilisées
-
+## Technologies
 - Node.js
 - Express.js
 - JWT
 - Bcrypt
-- Git et GitHub
 
-## Ports
+## Services
 
-- Auth Service : 3001
-- Equipe Service : 3002
-- Paiement Service : 3003
+### 1. Auth Service
+Port: 3001
+- POST /register
+- POST /login
+
+### 2. Equipe Service
+Port: 3002
+- GET /joueurs
+- POST /joueurs
+- PUT /joueurs/:id
+- DELETE /joueurs/:id
+
+### 3. Paiement Service
+Port: 3003
+- GET /paiements/mes-paiements
+- POST /paiements
+- PUT /paiements/:id/payer
+
+## Lancement du projet
+
+Ouvrir 3 terminaux :
+
+Terminal 1:
+cd auth-service
+node server.js
+
+Terminal 2:
+cd equipe-service
+node server.js
+
+Terminal 3:
+cd paiement-service
+node server.js
+
+## Sécurité
+Authentification avec JWT et gestion des rôles admin/joueur.
 
 ## Auteur
-
-Réalisé dans le cadre d'un projet de formation.
+Projet réalisé dans le cadre de la formation Développement Digital.
